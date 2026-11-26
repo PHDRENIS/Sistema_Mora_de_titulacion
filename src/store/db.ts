@@ -82,9 +82,11 @@ const VACIOS = {
 }
 
 function aplicarDatos(estado: RespuestaDatos) {
+  // Solo se toca sesionId cuando la respuesta incluye el usuario (login/datos).
+  // Las acciones y los 409 refrescan datos sin invalidar la sesión local.
   useDB.setState({
     version: estado.version,
-    sesionId: estado.usuario?.id ?? null,
+    ...(estado.usuario ? { sesionId: estado.usuario.id } : {}),
     users: estado.datos.users,
     asesorados: estado.datos.asesorados,
     revisiones: estado.datos.revisiones,
